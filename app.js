@@ -6,7 +6,7 @@ const RECENT_KEY = 'midnight-prompts:recent';
 const RECENT_MAX = 10;
 const HINTS = {
   real: 'A prompt exactly as it was assigned.',
-  mix: 'Genre, subject and character are drawn separately. Lock any you want to keep.',
+  mix: 'Drawn separately. Lock any part to keep it.',
 };
 const LOCK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path class="shut" d="M8 11V8a4 4 0 0 1 8 0v3"/><path class="open" d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>';
 
@@ -24,8 +24,14 @@ try {
   if (Array.isArray(saved)) recent = saved.filter((r) => PARTS.every((k) => r?.[k]?.text));
 } catch { /* start empty */ }
 
+const LONG_TEXT = 16; // characters that fit on one line at full size on a phone
+
 const partEl = (key) => document.querySelector(`[data-part=${key}]`);
 const valueEl = (key) => partEl(key).querySelector('.value');
+function setValue(key, text) {
+  valueEl(key).textContent = text;
+  valueEl(key).classList.toggle('long', text.length > LONG_TEXT);
+}
 const lockedParts = () => Object.fromEntries([...locks].map((k) => [k, current[k]]));
 
 function say(text) {
@@ -49,7 +55,7 @@ function show(prompt, animate) {
     clearInterval(timer);
     box.classList.remove('shuffling');
     for (const key of PARTS) {
-      valueEl(key).textContent = prompt[key].text;
+      setValue(key, prompt[key].text);
       valueEl(key).classList.remove('rolling');
     }
   };
@@ -67,9 +73,8 @@ function show(prompt, animate) {
     const elapsed = performance.now() - start;
     rolling.forEach((key, i) => {
       const done = elapsed >= 350 + i * 200;
-      const el = valueEl(key);
-      el.classList.toggle('rolling', !done);
-      el.textContent = done ? prompt[key].text : prompts[Math.floor(Math.random() * prompts.length)][key];
+      valueEl(key).classList.toggle('rolling', !done);
+      setValue(key, done ? prompt[key].text : prompts[Math.floor(Math.random() * prompts.length)][key]);
     });
     if (elapsed >= 350 + rolling.length * 200) finish();
   };
@@ -159,7 +164,7 @@ async function copy() {
     await navigator.clipboard.writeText(text);
     say('Copied to your clipboard.');
   } catch {
-    say("Your browser blocked copying. Select the text instead.");
+    say('Copying was blocked. Select the text instead.');
   }
 }
 
@@ -173,10 +178,10 @@ async function start() {
     buildChips();
     $('draw').onclick = draw;
     draw();
-    if (loaded.status === 'saved') say("Couldn't reach the sheet, so this is your last saved copy.");
+    if (loaded.status === 'saved') say('Sheet unreachable. Showing your last saved copy.');
     if (loaded.status === 'partial') say("Some rounds couldn't be loaded. Reload to try again.");
   } catch {
-    $('source').textContent = "The prompt sheet couldn't be reached. Check your connection.";
+    $('source').textContent = "Couldn't reach the sheet. Check your connection.";
     $('draw').textContent = 'Try again';
     $('draw').onclick = start;
   }

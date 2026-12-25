@@ -18,7 +18,7 @@
 
 <header>
   <h1>Midnight Prompts</h1>
-  <p>Story prompts from past NYC Midnight Short Story Challenges</p>
+  <p>Prompts from past NYC Midnight contests</p>
 </header>
 
 <main>
@@ -33,18 +33,22 @@
     <div class="part" data-part="subject"><h2>Subject</h2><p class="value">&nbsp;</p></div>
     <div class="part" data-part="character"><h2>Character</h2><p class="value">&nbsp;</p></div>
   </section>
-  <p class="source" id="source">Opening the archive…</p>
+  <div class="status">
+    <p id="source">Opening the archive…</p>
+    <p class="message" id="message" role="status"></p>
+  </div>
 
   <div class="actions">
     <button type="button" class="draw" id="draw" disabled>Draw a prompt</button>
     <button type="button" class="quiet" id="copy" disabled>Copy</button>
   </div>
-  <p class="message" id="message" role="status"></p>
   <p class="sr-only" id="announce" aria-live="polite"></p>
 
+  <div class="panels">
   <details class="panel" id="filters">
-    <summary><span id="filters-title">Filters</span><span class="count" id="count"></span></summary>
+    <summary id="filters-title">Filters</summary>
     <div class="panel-body">
+      <p class="count" id="count"></p>
       <label class="search">Subject or character contains
         <input type="search" id="word" placeholder="e.g. wedding" autocomplete="off">
       </label>
@@ -56,16 +60,17 @@
   </details>
 
   <details class="panel" id="recent" hidden>
-    <summary>Recent prompts</summary>
+    <summary>Recent</summary>
     <div class="panel-body">
       <ul id="recent-list"></ul>
       <button type="button" class="link" id="clear-recent">Clear recent prompts</button>
     </div>
   </details>
+  </div>
   <noscript><p class="message">This page needs JavaScript to read the prompt sheet.</p></noscript>
 </main>
 
 <div class="skyline" aria-hidden="true"></div>
-<footer><p>An unofficial fan project, not affiliated with NYC Midnight.</p></footer>
+<footer><p>Unofficial. Not affiliated with NYC Midnight.</p></footer>
 </body>
 </html>
