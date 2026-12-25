@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Prompts</title>
+<meta name="description" content="Draw a random story prompt from past NYC Midnight Short Story Challenges, or mix your own.">
+<meta name="theme-color" content="#0d1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1530'/%3E%3Cpath d='M21 22A9 9 0 1 1 15 6a8 8 0 0 0 6 16z' fill='%23e9cf8f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="moon"></div></div>
+
+<header>
+  <h1>Midnight Prompts</h1>
+  <p>Story prompts from past NYC Midnight Short Story Challenges</p>
+</header>
+
+<main>
+  <div class="modes" role="group" aria-label="Drawing mode">
+    <button type="button" data-mode="real" aria-pressed="true">Real prompts</button>
+    <button type="button" data-mode="mix" aria-pressed="false">Truly random</button>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <section class="prompt" id="prompt" aria-label="Your prompt">
+    <div class="part" data-part="genre"><h2>Genre</h2><p class="value">&nbsp;</p></div>
+    <div class="part" data-part="subject"><h2>Subject</h2><p class="value">&nbsp;</p></div>
+    <div class="part" data-part="character"><h2>Character</h2><p class="value">&nbsp;</p></div>
+  </section>
+  <p class="source" id="source">Opening the archive…</p>
+
+  <div class="actions">
+    <button type="button" class="draw" id="draw" disabled>Draw a prompt</button>
+    <button type="button" class="quiet" id="copy" disabled>Copy</button>
+  </div>
+  <p class="message" id="message" role="status"></p>
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+
+  <details class="panel" id="filters">
+    <summary><span id="filters-title">Filters</span><span class="count" id="count"></span></summary>
+    <div class="panel-body">
+      <label class="search">Subject or character contains
+        <input type="search" id="word" placeholder="e.g. wedding" autocomplete="off">
+      </label>
+      <fieldset><legend>Genre</legend><div class="chips" data-filter="genre"></div></fieldset>
+      <fieldset><legend>Year</legend><div class="chips" data-filter="year"></div></fieldset>
+      <fieldset><legend>Round</legend><div class="chips" data-filter="round"></div></fieldset>
+      <button type="button" class="link" id="clear-filters">Clear filters</button>
+    </div>
+  </details>
+
+  <details class="panel" id="recent" hidden>
+    <summary>Recent prompts</summary>
+    <div class="panel-body">
+      <ul id="recent-list"></ul>
+      <button type="button" class="link" id="clear-recent">Clear recent prompts</button>
+    </div>
+  </details>
+  <noscript><p class="message">This page needs JavaScript to read the prompt sheet.</p></noscript>
+</main>
+
+<div class="skyline" aria-hidden="true"></div>
+<footer><p>An unofficial fan project, not affiliated with NYC Midnight.</p></footer>
+</body>
+</html>
